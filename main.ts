@@ -9,6 +9,16 @@
 // program writes is scored; the house reads POSTS.json from the repository
 // and the posts from X.
 //
+// Round 2 note (2026-12-10): the round-1 entry was rejected on entry_link
+// because the four posts carried the REFERRAL code jp78xf82 instead of a
+// PLAY code. The bounty requires each post's own text to carry one of the
+// account's play codes (makefun- + three words); a published post cannot be
+// edited, so the four quotes were re-posted with play code
+// makefun-gable-elder-clipper and POSTS.json now names the new addresses.
+// A post's text is checked by the house on X, not by this program — this
+// file only guarantees the handed-in addresses are well-formed, unique,
+// and all from the same account.
+//
 // Run it locally the way the grader does:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
