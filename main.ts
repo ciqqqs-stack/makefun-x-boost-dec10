@@ -40,5 +40,23 @@ for (const post of posts) {
   }
 }
 
+// The bounty takes all posts from one X account, and one post per make.fun
+// post: refuse a list that mixes accounts or names the same post twice.
+const handles = new Set<string>();
+const seen = new Set<string>();
+for (const post of posts as string[]) {
+  const handle = post.split('/')[3];
+  if (seen.has(post)) {
+    console.error(`POSTS.json names the same post twice: ${post}`);
+    process.exit(1);
+  }
+  seen.add(post);
+  handles.add(handle);
+}
+if (handles.size !== 1) {
+  console.error(`POSTS.json mixes ${handles.size} X accounts, expected 1: ${[...handles].join(', ')}`);
+  process.exit(1);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 copyFileSync(POSTS_PATH, join(OUTPUT_DIR, 'POSTS.json'));
